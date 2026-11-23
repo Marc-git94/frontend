@@ -1,23 +1,32 @@
-import { Outlet, Link } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router-dom'
+
+const linkClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')
 
 function App() {
   return (
-    <div>
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <>
+      <nav className="navbar navbar-expand bg-dark" data-bs-theme="dark">
         <div className="container">
-          <Link className="navbar-brand" to="/">Mi Tienda</Link>
+          <NavLink className="navbar-brand" to="/">
+            Botiga VR
+          </NavLink>
           <div className="navbar-nav ms-auto">
-            <Link className="nav-link" to="/">Inicio</Link>
-            <Link className="nav-link" to="/login">Login</Link>
-            <Link className="nav-link" to="/register">Registro</Link>
+            <NavLink className={linkClass} to="/" end>
+              Inici
+            </NavLink>
+            <NavLink className={linkClass} to="/login">
+              Iniciar sessió
+            </NavLink>
+            <NavLink className={linkClass} to="/register">
+              Registre
+            </NavLink>
           </div>
         </div>
       </nav>
-
-      <main className="container">
+      <main className="container py-4">
         <Outlet />
       </main>
-    </div>
+    </>
   )
 }
 
