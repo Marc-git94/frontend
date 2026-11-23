@@ -1,0 +1,125 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.55), transparent 45%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+}
+
+.hero-text {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #60a5fa, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-art {
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 0 90px rgba(129, 140, 248, 0.45),
+    inset 0 0 40px rgba(255, 255, 255, 0.08);
+}
+
+.hero-art i {
+  font-size: 9.5rem;
+  color: #c7d2fe;
+}
+
+.features {
+  margin-top: -2.5rem;
+  position: relative;
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #4f46e5;
+  background: #eef2ff;
+}
+
+.product-card {
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.18) !important;
+}
+
+.product-visual {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.product-visual i {
+  font-size: 3.8rem;
+}
+
+.product-visual-casc {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.product-visual-joc {
+  background: linear-gradient(135deg, #059669, #14b8a6);
+}
+
+.product-visual-accessori {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+.sold-out {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.cta {
+  background: linear-gradient(135deg, #312e81, #7c3aed);
+}
+
+.auth-card {
+  border-radius: 1rem;
+}
+
+.auth-icon {
+  width: 64px;
+  height: 64px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
