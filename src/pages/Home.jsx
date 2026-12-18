@@ -1,7 +1,11 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import products from '../data/products.js'
 import { useAuth } from '../context/useAuth.js'
+import { useCart } from '../context/useCart.js'
+import CartButton from '../components/CartButton.jsx'
+import CartDrawer from '../components/CartDrawer.jsx'
+import { formatPrice } from '../utils/format.js'
 
 const types = {
   casc: { label: 'Cascs', single: 'Casc', icon: 'bi-headset-vr' },
@@ -32,12 +36,14 @@ const features = [
   }
 ]
 
-const formatPrice = (price) =>
-  new Intl.NumberFormat('ca-ES', { style: 'currency', currency: 'EUR' }).format(price)
-
 function Home() {
   const { isAuthenticated } = useAuth()
+  const { items, addItem } = useCart()
   const [filter, setFilter] = useState('tots')
+  const [cartOpen, setCartOpen] = useState(false)
+
+  const openCart = useCallback(() => setCartOpen(true), [])
+  const closeCart = useCallback(() => setCartOpen(false), [])
 
   const visibleProducts =
     filter === 'tots' ? products : products.filter((product) => product.tipus === filter)
@@ -127,6 +133,8 @@ function Home() {
           {visibleProducts.map((product) => {
             const type = types[product.tipus]
             const inStock = product.stock > 0
+            const inCart = items.find((item) => item._id === product._id)
+            const atMax = Boolean(inCart) && inCart.quantity >= product.stock
             return (
               <div className="col" key={product._id}>
                 <div className="card product-card h-100 border-0 shadow-sm">
@@ -140,12 +148,30 @@ function Home() {
                     </small>
                     <h3 className="h5 card-title mt-1">{product.nom}</h3>
                     <p className="card-text text-secondary">{product.descripcio}</p>
-                    <div className="mt-auto d-flex justify-content-between align-items-center">
-                      <span className="fs-4 fw-bold">{formatPrice(product.preu)}</span>
-                      <small className={inStock ? 'text-success' : 'text-danger'}>
-                        <i className={`bi ${inStock ? 'bi-check-circle' : 'bi-x-circle'} me-1`}></i>
-                        {inStock ? 'En estoc' : 'Esgotat'}
-                      </small>
+                    <div className="mt-auto">
+                      <div className="d-flex justify-content-between align-items-center mb-3">
+                        <span className="fs-4 fw-bold">{formatPrice(product.preu)}</span>
+                        <small className={inStock ? 'text-success' : 'text-danger'}>
+                          <i
+                            className={`bi ${inStock ? 'bi-check-circle' : 'bi-x-circle'} me-1`}
+                          ></i>
+                          {inStock ? 'En estoc' : 'Esgotat'}
+                        </small>
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-primary w-100"
+                        disabled={!inStock || atMax}
+                        onClick={() => addItem(product)}
+                      >
+                        <i className="bi bi-cart-plus me-2"></i>
+                        {!inStock ? 'Esgotat' : atMax ? 'Màxim al carret' : 'Afegir al carret'}
+                      </button>
+                      {inCart && (
+                        <small className="d-block text-center text-secondary mt-2">
+                          Al carret: {inCart.quantity}
+                        </small>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -168,6 +194,9 @@ function Home() {
           </div>
         </section>
       )}
+
+      <CartButton onClick={openCart} />
+      <CartDrawer open={cartOpen} onClose={closeCart} />
     </div>
   )
 }
